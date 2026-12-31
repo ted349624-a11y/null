@@ -2,1016 +2,313 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>null_ — NFTs with their own coin</title>
-<meta name="description" content="Launch an NFT collection with its own coin. Every NFT holds a fixed amount of coins: turn NFTs into coins and back any time." />
-<meta property="og:title" content="null_ — NFTs with their own coin" />
-<meta property="og:description" content="Launch an NFT collection with its own coin. Turn NFTs into coins and back any time." />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Null Family — Join the list</title>
+<meta name="description" content="Claim your $35 Null Family bonus: complete the tasks on X and add your Solana address." />
+<meta name="theme-color" content="#050505" />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32" />
 <link rel="icon" href="/icons/favicon-16.png" type="image/png" sizes="16x16" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#08090b" />
-<meta name="apple-mobile-web-app-title" content="null_" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  :root { --bg:#08090b; --card:#111316; --card2:#0c0e10; --line:#1f2328; --line2:#2f353c; --txt:#eceff1; --mut:#7d8790; --acc:#c6ff3d; --accTxt:#0d1400; --red:#ff5d6c; --grn:#4ade80; }
+  :root {
+    --bg:#050505; --panel:#0d0d0e; --panel2:#121214; --line:#232326; --line2:#34343a;
+    --txt:#f2f2f2; --mut:#8a8a90; --dim:#5a5a60;
+    --silver:linear-gradient(180deg,#ffffff 0%,#d9d9dc 45%,#8e8e94 100%);
+    --chrome:linear-gradient(180deg,#ffffff 0%,#e6e6e8 40%,#a9a9ae 100%);
+    --cut:14px;
+  }
   * { box-sizing:border-box; }
-  body { margin:0; font:15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--txt); }
-  .mono { font-family:ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
-  a { color:var(--acc); text-decoration:none; } a:hover { text-decoration:underline; }
-  header { position:sticky; top:0; z-index:10; background:rgba(8,9,11,.88); backdrop-filter:blur(8px); display:flex; align-items:center; gap:18px; padding:12px 24px; border-bottom:1px solid var(--line); }
-  .logo { font:700 22px/1 ui-monospace, Menlo, monospace; letter-spacing:-.5px; color:var(--txt); }
-  .logo b { color:var(--acc); } .logo:hover { text-decoration:none; }
-  nav { display:flex; gap:4px; }
-  nav a { color:var(--mut); font-weight:600; font-size:14px; padding:7px 12px; border-radius:9px; }
-  nav a.on { color:var(--txt); background:#171a1e; } nav a:hover { color:var(--txt); text-decoration:none; }
-  .sp { flex:1; }
-  .net { font-size:12px; color:var(--mut); border:1px solid var(--line); border-radius:20px; padding:4px 10px; white-space:nowrap; }
-  .wallet { position:relative; }
-  .wmenu { display:none; position:absolute; right:0; top:calc(100% + 8px); min-width:250px; background:var(--card); border:1px solid var(--line2); border-radius:12px; padding:6px; box-shadow:0 14px 40px rgba(0,0,0,.5); z-index:20; }
-  .wmenu.open { display:block; }
-  .wmenu .who { padding:8px 10px 10px; border-bottom:1px solid var(--line); margin-bottom:4px; }
-  .wmenu .who .a { font:600 12px ui-monospace, Menlo, monospace; overflow-wrap:anywhere; }
-  .wmenu .who .b { font-size:13px; margin-top:4px; }
-  .wmenu button { display:block; width:100%; text-align:left; background:transparent; color:var(--txt); border:0; border-radius:8px; padding:9px 10px; font-weight:600; font-size:14px; }
-  .wmenu button:hover { background:#1a1d21; }
-  .wmenu button.danger { color:var(--red); }
-  #connect.bad { background:transparent; color:var(--red); border:1px solid var(--red); }
-  .tbar { background:#1c2410; color:var(--acc); text-align:center; padding:8px 14px; font-size:13px; border-bottom:1px solid var(--line); }
-  .tbar a { color:var(--txt); text-decoration:underline; text-underline-offset:2px; }
-  footer { max-width:1120px; margin:0 auto 40px; padding:16px 20px 0; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; color:var(--mut); font-size:13px; }
-  footer .links { display:flex; flex-wrap:wrap; gap:8px 18px; }
-  button, .btn { display:inline-flex; align-items:center; justify-content:center; gap:7px; background:var(--acc); color:var(--accTxt); border:0; border-radius:10px; padding:11px 18px; font-family:inherit; font-size:14px; font-weight:700; line-height:1.2; cursor:pointer; text-decoration:none !important; white-space:nowrap; }
-  button:disabled { opacity:.45; cursor:not-allowed; }
-  .ghost { background:transparent; color:var(--txt); border:1px solid var(--line); font-weight:600; }
-  .ghost:hover { border-color:var(--line2); }
-  .sm { padding:7px 12px; font-size:13px; border-radius:9px; }
-  .wide { width:100%; }
-  main { max-width:1120px; margin:0 auto; padding:24px 20px 60px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; }
-  .mut { color:var(--mut); } .small { font-size:13px; } .tiny { font-size:12px; }
-  .row { display:flex; gap:10px; align-items:center; } .wrap { flex-wrap:wrap; } .between { justify-content:space-between; }
-  .badge { display:inline-block; background:#1c2410; color:var(--acc); padding:3px 9px; border-radius:20px; font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.05em; white-space:nowrap; }
-  .badge.mutd { background:#1a1d21; color:var(--mut); }
-  .badge.trade { background:#10202a; color:#7cc8ff; }
-  .badge.off { background:transparent; color:var(--acc); box-shadow:inset 0 0 0 1px var(--acc); flex:none; }
-  h1 { margin:0; font:700 34px/1.1 ui-monospace, Menlo, monospace; letter-spacing:-1.2px; }
-  h1 span { color:var(--acc); }
-  h2 { margin:0 0 4px; font-size:18px; }
-  label { display:block; font-size:12px; color:var(--mut); margin:14px 0 6px; text-transform:uppercase; letter-spacing:.04em; }
-  input, select { width:100%; background:var(--card2); border:1px solid var(--line); border-radius:10px; color:var(--txt); padding:11px 12px; font:16px ui-monospace, Menlo, monospace; outline:0; }
-  input:focus, select:focus { border-color:var(--acc); }
-  .err { color:var(--red); font-size:13px; min-height:1px; margin-top:8px; }
-  .ok { color:var(--grn); }
-  #toast { position:fixed; left:50%; bottom:22px; transform:translateX(-50%) translateY(20px); background:#1a1d21; border:1px solid var(--line2); color:var(--txt); padding:11px 16px; border-radius:10px; font-size:14px; opacity:0; pointer-events:none; transition:.2s; z-index:30; max-width:92vw; }
-  #toast.show { opacity:1; transform:translateX(-50%); }
-  [hidden] { display:none !important; }
+  html,body { margin:0; background:var(--bg); color:var(--txt); overflow-x:clip; }
+  body { font:16px/1.5 "Chakra Petch", ui-sans-serif, system-ui, sans-serif; min-height:100vh; overflow-x:hidden; }
+  a { color:inherit; }
 
-  /* list */
-  .hero { display:grid; grid-template-columns:1fr auto; gap:20px; align-items:center; padding:26px; margin-bottom:18px; }
-  .hero p { margin:10px 0 0; color:var(--mut); max-width:620px; }
-  .steps { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
-  .steps span { font-size:12px; color:var(--txt); background:var(--card2); border:1px solid var(--line); border-radius:20px; padding:5px 11px; }
-  .tabs { display:flex; gap:6px; margin:4px 0 14px; flex-wrap:wrap; }
-  .tabs button { background:transparent; color:var(--mut); border:1px solid var(--line); font-weight:600; padding:7px 13px; font-size:13px; }
-  .tabs button.on { color:var(--txt); border-color:var(--line2); background:#171a1e; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:14px; }
-  .tile { display:block; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; color:var(--txt); }
-  .tile:hover { border-color:var(--line2); text-decoration:none; }
-  .tile img { display:block; width:100%; aspect-ratio:1; background:#08090b; }
-  .tile .b { padding:12px 14px 14px; }
-  .tile .nm { font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .bar { height:6px; background:#1a1d21; border-radius:6px; overflow:hidden; margin-top:10px; }
-  .bar i { display:block; height:100%; background:var(--acc); border-radius:6px; }
-  .empty { padding:40px 20px; text-align:center; color:var(--mut); }
+  /* background: soft spotlight + diagonal streaks, like light on brushed metal */
+  .bg { position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(60% 45% at 78% 8%, rgba(255,255,255,.09), transparent 70%),
+      radial-gradient(50% 40% at 0% 100%, rgba(255,255,255,.04), transparent 70%),
+      repeating-linear-gradient(115deg, transparent 0 46px, rgba(255,255,255,.028) 46px 47px),
+      var(--bg); }
 
-  /* launch */
-  .two { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:18px; align-items:start; }
-  .pv { position:sticky; top:76px; }
-  .pv img { width:96px; height:96px; border-radius:10px; flex:none; background:#08090b; }
-  .kv { display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-top:1px solid var(--line); font-size:14px; }
-  .kv:first-of-type { border-top:0; }
-  .kv b { font-family:ui-monospace, Menlo, monospace; font-weight:600; text-align:right; overflow-wrap:anywhere; }
-  .hint { font-size:12px; color:var(--mut); margin-top:5px; }
-  .fields2 { display:grid; grid-template-columns:1fr 1fr; gap:0 12px; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:18px 22px; max-width:760px; margin:0 auto; }
+  .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:15px; }
+  .brand img { width:34px; height:auto; filter:drop-shadow(0 0 6px rgba(255,255,255,.25)); }
+  .xlink { display:flex; align-items:center; gap:8px; color:var(--mut); text-decoration:none; font-size:14px; }
+  .xlink:hover { color:var(--txt); }
+  .xg { width:14px; height:14px; fill:currentColor; flex:none; }
 
-  /* collection */
-  .col { display:grid; grid-template-columns:minmax(0,420px) minmax(0,1fr); gap:20px; align-items:start; }
-  .art { width:100%; aspect-ratio:1; border-radius:14px; border:1px solid var(--line); display:block; background:#08090b; }
-  .stats { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:12px; }
-  .stat { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; }
-  .stat .k { font-size:11px; color:var(--mut); text-transform:uppercase; letter-spacing:.05em; }
-  .stat .v { font:700 17px/1.3 ui-monospace, Menlo, monospace; margin-top:2px; overflow-wrap:anywhere; }
-  .panels { display:grid; gap:14px; }
-  .seg { display:flex; background:var(--card2); border:1px solid var(--line); border-radius:10px; padding:3px; gap:3px; }
-  .seg button { flex:1; background:transparent; color:var(--mut); font-weight:600; padding:8px; }
-  .seg button.on { background:#1c2026; color:var(--txt); }
-  .qty { display:flex; align-items:center; gap:8px; }
-  .qty button { width:42px; padding:10px 0; }
-  .qty input { text-align:center; }
-  .quote { font-size:13px; color:var(--mut); margin-top:8px; min-height:20px; }
-  .nfts { display:grid; grid-template-columns:repeat(auto-fill, minmax(78px, 1fr)); gap:8px; margin-top:12px; max-height:360px; overflow:auto; padding:2px; }
-  .nft { position:relative; border-radius:9px; overflow:hidden; border:2px solid transparent; cursor:pointer; background:#08090b; }
-  .nft img { display:block; width:100%; aspect-ratio:1; }
-  .nft.sel { border-color:var(--acc); }
-  .nft .id { position:absolute; left:4px; bottom:3px; font:600 10px ui-monospace, Menlo, monospace; color:#fff; background:rgba(0,0,0,.55); padding:0 4px; border-radius:4px; }
-  .got { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-  .got img { width:64px; height:64px; border-radius:8px; }
-  .link { background:none; border:0; color:var(--acc); padding:0; font-weight:600; font-size:13px; }
-  .back { display:inline-block; margin-bottom:14px; font-size:14px; color:var(--mut); }
+  main { max-width:760px; margin:0 auto; padding:8px 22px 60px; }
 
-  @media (max-width:860px) {
-    header { padding:10px 14px; gap:10px; } nav a { padding:6px 9px; } .net { display:none; }
-    main { padding:16px 12px 50px; }
-    .hero { grid-template-columns:1fr; padding:20px; }
-    h1 { font-size:27px; }
-    .two, .col { grid-template-columns:1fr; }
-    .pv { position:static; }
-    .grid { grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
-    .tile .b { padding:10px 11px 12px; }
+  .hero { position:relative; padding:34px 0 30px; }
+  .hero .dragon { position:absolute; right:-40px; top:-10px; width:min(46vw,330px); opacity:.95;
+    filter:drop-shadow(0 0 28px rgba(255,255,255,.12)); pointer-events:none; user-select:none; }
+  .eyebrow { color:var(--mut); font-size:17px; letter-spacing:.04em; margin:0 0 10px; }
+  h1 { margin:0; font-weight:700; font-size:clamp(42px,10.5vw,76px); line-height:.98; text-transform:uppercase; letter-spacing:.01em;
+    background:var(--silver); -webkit-background-clip:text; background-clip:text; color:transparent; max-width:11ch; position:relative; }
+  .lede { display:flex; align-items:center; gap:18px; margin-top:30px; position:relative; }
+  .big { font-weight:700; font-size:clamp(54px,13vw,92px); line-height:1; letter-spacing:-.02em;
+    background:var(--chrome); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:0 0 40px rgba(255,255,255,.08); }
+  .lede p { margin:0 0 10px; color:#cfcfd2; font-size:clamp(16px,3.6vw,20px); line-height:1.35; max-width:16ch; }
+  .tag { display:inline-block; background:#e9e9eb; color:#0a0a0a; font-weight:700; font-size:14px; padding:6px 12px;
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%); }
+
+  /* stepper card with clipped corners */
+  .steps { margin-top:34px; background:var(--panel); border:1px solid var(--line);
+    clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut)); }
+  .step { border-bottom:1px solid var(--line); }
+  .step:last-child { border-bottom:0; }
+  .shead { display:flex; align-items:center; gap:18px; padding:24px 26px; }
+  .num { width:42px; height:42px; flex:none; display:grid; place-items:center; font-weight:700; font-size:18px;
+    background:#1a1a1d; color:var(--dim);
+    clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%); }
+  .stitle { font-size:clamp(19px,4.4vw,24px); font-weight:600; color:var(--dim); flex:1; }
+  .smeta { color:var(--dim); font-size:15px; }
+  .step.open .num, .step.done .num { background:var(--chrome); color:#0a0a0a; }
+  .step.open .stitle, .step.done .stitle { color:var(--txt); }
+  .step.done .smeta { color:var(--mut); }
+  .sbody { display:none; padding:0 26px 28px 86px; }
+  .step.open .sbody { display:block; }
+  .step.open { background:var(--panel2); }
+  .hint { color:var(--mut); margin:0 0 20px; font-size:16px; }
+
+  .field { display:flex; border:1px solid var(--line2); background:#070708; }
+  .field span { display:grid; place-items:center; width:56px; color:var(--mut); border-right:1px solid var(--line2); font-size:18px; }
+  .field input { flex:1; min-width:0; background:transparent; border:0; outline:0; color:var(--txt); font:inherit; font-size:18px; padding:16px; }
+  .field input::placeholder { color:var(--dim); }
+  .field:focus-within { border-color:#77777d; box-shadow:0 0 0 3px rgba(255,255,255,.06); }
+  .field.mono input { font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:15px; }
+  .err { color:#ff8a8a; font-size:14px; min-height:20px; margin:8px 0 0; }
+
+  .cta { margin-top:14px; width:100%; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:19px; color:#0a0a0a;
+    padding:17px 20px; border-radius:999px; background:var(--chrome);
+    box-shadow:inset 0 1px 0 #fff, 0 6px 24px rgba(255,255,255,.08); transition:transform .1s, filter .15s; }
+  .cta:hover { filter:brightness(1.05); }
+  .cta:active { transform:translateY(1px); }
+  .cta:disabled { opacity:.35; cursor:not-allowed; filter:none; }
+
+  .tasks { list-style:none; margin:0 0 6px; padding:0; display:grid; gap:10px; }
+  .task { display:flex; align-items:center; gap:14px; padding:14px 16px; border:1px solid var(--line); background:#0a0a0b; }
+  .tick { width:24px; height:24px; flex:none; border:1.5px solid var(--line2); display:grid; place-items:center; }
+  .tick svg { width:14px; height:14px; opacity:0; }
+  .task.done .tick { background:var(--chrome); border-color:transparent; }
+  .task.done .tick svg { opacity:1; }
+  .tinfo { flex:1; min-width:0; }
+  .tinfo b { display:block; font-weight:600; font-size:16px; }
+  .tinfo small { color:var(--mut); font-size:13px; }
+  .go { flex:none; text-decoration:none; font-weight:600; font-size:14px; padding:8px 14px; border:1px solid var(--line2); color:var(--txt); white-space:nowrap; }
+  .go:hover { border-color:#8e8e94; }
+  .task.done .go { color:var(--mut); }
+
+  .finish { text-align:center; padding:44px 26px 40px; display:none; }
+  .finish.on { display:block; }
+  .finish img { width:120px; filter:drop-shadow(0 0 22px rgba(255,255,255,.2)); }
+  .finish h2 { margin:16px 0 6px; font-size:30px; text-transform:uppercase;
+    background:var(--silver); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .finish p { color:var(--mut); margin:0 auto; max-width:40ch; }
+  .sum { margin:22px auto 0; max-width:440px; text-align:left; border:1px solid var(--line); background:#0a0a0b; }
+  .sum div { display:flex; justify-content:space-between; gap:12px; padding:12px 16px; border-bottom:1px solid var(--line); font-size:14px; }
+  .sum div:last-child { border-bottom:0; }
+  .sum span { color:var(--mut); } .sum code { font-family:ui-monospace,Menlo,monospace; word-break:break-all; text-align:right; }
+
+  footer { text-align:center; color:var(--dim); font-size:13px; padding:10px 0 30px; }
+
+  @media (max-width:560px) {
+    .hero .dragon { right:-70px; top:10px; opacity:.55; }
+    .shead { padding:20px 18px; gap:14px; }
+    .sbody { padding:0 18px 24px; }
+    .lede { gap:14px; }
   }
 </style>
 </head>
 <body>
-<header>
-  <a class="logo" href="/">null<b>_</b></a>
-  <div class="sp"></div>
-  <span class="net" id="net"></span>
-  <a class="btn ghost sm" href="/launch">+ Launch</a>
-  <div class="wallet"><button class="sm" id="connect">Connect wallet</button>
-    <div class="wmenu" id="wmenu">
-      <div class="who"><div class="a" id="wAddr"></div><div class="b mut" id="wBal"></div></div>
-      <button id="wCopy">Copy address</button><button id="wExplorer">View on explorer</button><button id="wDisconnect" class="danger">Disconnect</button>
-    </div></div>
-</header>
-<div class="tbar" id="tbar" hidden>Testnet: runs on Base Sepolia with free test ETH. Get some: <a href="https://portal.cdp.coinbase.com/products/faucet" target="_blank" rel="noopener">Coinbase</a> · <a href="https://thirdweb.com/base-sepolia-testnet" target="_blank" rel="noopener">thirdweb</a> · <a href="https://tokentool.bitbond.com/faucet/base-sepolia" target="_blank" rel="noopener">Bitbond</a></div>
-<main id="view"></main>
-<footer>
-  <div class="links"><a href="https://x.com/nullfamily" target="_blank" rel="noopener">X @nullfamily</a><a id="fCa" href="https://robinhoodchain.blockscout.com/address/0x4c90D7c85a99d79f1F8467C3F90A5c000B5C97f8?tab=contract" target="_blank" rel="noopener">Launchpad contract ✓ verified</a></div>
-  <div>null<span style="color:var(--acc)">_</span> · NFTs with their own coin</div>
-</footer>
-<div id="toast"></div>
+<div class="bg"></div>
 
-<script src="/ethers.umd.min.js"></script>
-<script src="/nft-config.js"></script>
+<header>
+  <a class="brand" href="/"><img src="/icons/null-dragon.png" alt="" />Null Family</a>
+  <a class="xlink" href="https://x.com/nullfamily" target="_blank" rel="noopener">
+    <svg class="xg" viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8 9.2 9.4 12.4h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L.1 1.2h7.6l5.2 6.9 6-6.9Zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3Z"/></svg>
+    @nullfamily
+  </a>
+</header>
+
+<main>
+  <section class="hero">
+    <img class="dragon" src="/icons/null-dragon.png" alt="Null Family dragon" />
+    <p class="eyebrow">Welcome bonus</p>
+    <h1>Claim your welcome bonus</h1>
+    <div class="lede">
+      <div class="big">$35</div>
+      <div>
+        <p>for every account that completes the steps</p>
+        <span class="tag">Payouts coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="steps" id="steps">
+    <div class="step open" data-step="1">
+      <div class="shead"><div class="num">1</div><div class="stitle">Your X handle</div><div class="smeta" id="m1"></div></div>
+      <div class="sbody">
+        <p class="hint">The account you'll do the tasks from.</p>
+        <form id="f1" novalidate>
+          <label class="field"><span>@</span>
+            <input id="handle" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="yourhandle" maxlength="16" />
+          </label>
+          <p class="err" id="e1"></p>
+          <button class="cta" type="submit">Continue</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="step" data-step="2">
+      <div class="shead"><div class="num">2</div><div class="stitle">Tasks on X</div><div class="smeta" id="m2">0 of 4 done</div></div>
+      <div class="sbody">
+        <p class="hint">Open each task on X, then come back here.</p>
+        <ul class="tasks" id="tasks"></ul>
+        <button class="cta" id="c2" type="button" disabled>Continue</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="3">
+      <div class="shead"><div class="num">3</div><div class="stitle">Solana address</div><div class="smeta" id="m3"></div></div>
+      <div class="sbody">
+        <p class="hint">Paste your Solana wallet address. Only the public address, never your seed phrase or private key.</p>
+        <form id="f3" novalidate>
+          <label class="field mono"><span>◎</span>
+            <input id="sol" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your Solana address" maxlength="48" />
+          </label>
+          <p class="err" id="e3"></p>
+          <button class="cta" type="submit">Finish</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="finish" id="finish">
+      <img src="/icons/null-dragon.png" alt="" />
+      <h2>You're in</h2>
+      <p>Your $35 bonus is reserved. Keep notifications on for @nullfamily so you don't miss the payout announcement.</p>
+      <div class="sum">
+        <div><span>X handle</span><code id="sH"></code></div>
+        <div><span>Solana</span><code id="sS"></code></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Null Family · nothing you enter here is saved yet</footer>
+
 <script>
 (() => {
-"use strict";
-const CFG = window.NULL_NFT;
-const $ = (id) => document.getElementById(id);
-const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
-let toastT;
-const toast = (m, ms = 3200) => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), ms); };
+  // ---- Settings ----
+  const ACCOUNT = "nullfamily";
+  // Set POST_ID to the post people should like, repost and comment on
+  // (the number at the end of its x.com URL). Empty = open the profile instead.
+  const POST_ID = "";
 
-if (!CFG || !CFG.factory) { $("view").innerHTML = '<div class="card empty">NFT launches are coming soon.</div>'; return; }
-$("net").textContent = CFG.chainName;
-// Testnet-only bits (the test ETH bar and faucet hints) disappear on mainnet.
-const TESTNET = CFG.testnet !== false;
-const GET_ETH = TESTNET ? "Get free test ETH from the links at the top." : `Add ETH on ${CFG.chainName} to your wallet.`;
-$("tbar").hidden = !TESTNET;
-// Collections run by null_ itself, per chain. Matched by address, so a copycat with the same name never gets the tag.
-const OFFICIAL = new Set(({ 4663: ["0xB60718E53B5dF1801Cb933Cb5c6B34a093C21aee"] }[CFG.chainId] || []).map((a) => a.toLowerCase()));
-const officialTag = (addr) => OFFICIAL.has(String(addr).toLowerCase()) ? '<span class="badge off" title="Launched by null_">✓ Official</span>' : "";
-if (CFG.explorer) $("fCa").href = `${CFG.explorer}/address/${CFG.factory}` + (/blockscout/.test(CFG.explorer) ? "?tab=contract" : "#code"); // follows the deployed factory
+  // Answers live only in these variables: nothing is sent or stored anywhere.
+  const state = { handle: "", tasks: new Set(), sol: "" };
 
-// ---------------------------------------------------------------- contracts
-const INFO_T = "tuple(address collection,address coin,address creator,string name,string symbol,uint256 nftSupply,uint256 perNFT,uint256 mintPrice,uint256 mintEnd,uint256 maxPerWallet,uint256 minted,uint256 publicCap,uint256 totalNFTs,uint256 vaultSize,bool finalized,uint256 mintFeeBps,uint256 lpBps,bytes32 seed)";
-const ERRORS = ["error WrongLaunchFee()", "error BadText()", "error BadSupply()", "error UnevenSplit()", "error BadPrice()", "error BadDuration()", "error BadWalletLimit()", "error MintClosed()", "error BadQuantity()", "error WrongValue()", "error SoldOut()", "error WalletLimit()", "error AlreadyFinalized()", "error MintRunning()", "error NotOpen()", "error NotOwner()", "error VaultTooSmall()", "error NoPool()", "error NothingOwed()"];
-const FACTORY_ABI = [
-  "function createCollection((string name,string symbol,uint32 nftSupply,uint256 coinSupply,uint256 mintPrice,uint64 duration,uint32 maxPerWallet) p) payable returns (address collection, address coin)",
-  "function launchFee() view returns (uint256)", "function mintFeeBps() view returns (uint16)", "function lpBps() view returns (uint16)", "function creatorFeeBps() view returns (uint16)",
-  "function collectionsCount() view returns (uint256)", `function latest(uint256 start, uint256 count) view returns (${INFO_T}[])`,
-  "function collectFees(address collection) returns (uint256 eth, uint256 coins)", "function liquidityOf(address) view returns (uint128)", "function creatorFeeBpsOf(address) view returns (uint16)",
-  "function feeOf(address coin) view returns (uint24)", "function isCollection(address) view returns (bool)", "function poolFee() view returns (uint24)", "function owner() view returns (address)", "function feeRecipient() view returns (address)",
-  "function setSettings(address feeRecipient_, uint256 launchFee_, uint16 mintFeeBps_, uint16 lpBps_, uint16 creatorFeeBps_, uint24 poolFee_)", "error BadSetting()", "error OwnableUnauthorizedAccount(address)",
-  "function owed(address) view returns (uint256)", "function withdrawOwed()",
-  "event CollectionCreated(address indexed collection, address indexed coin, address indexed creator, string name, string symbol, uint256 nftSupply, uint256 coinSupply, uint256 mintPrice, uint256 mintEnd)",
-  ...ERRORS,
-];
-const COLLECTION_ABI = [
-  `function info() view returns (${INFO_T})`, "function mint(uint256 quantity) payable", "function finalize()", "function toCoins(uint256[] ids)", "function toNFTs(uint256 n) returns (uint256[])",
-  "function ownedIds(address owner, uint256 from, uint256 count) view returns (uint256[])", "function mintedBy(address) view returns (uint256)", "function owed(address) view returns (uint256)", "function withdrawOwed()",
-  "event ToNFTs(address indexed account, uint256[] ids, uint256 coins)", ...ERRORS,
-];
-const COIN_ABI = ["function balanceOf(address) view returns (uint256)", "function allowance(address,address) view returns (uint256)", "function approve(address,uint256) returns (bool)", "function totalSupply() view returns (uint256)"];
-const PERMIT2_ABI = ["function allowance(address owner, address token, address spender) view returns (uint160 amount, uint48 expiration, uint48 nonce)", "function approve(address token, address spender, uint160 amount, uint48 expiration)"];
-const ROUTER_ABI = ["function execute(bytes commands, bytes[] inputs, uint256 deadline) payable"];
-const KEY_T = "tuple(address,address,uint24,int24,address)";
-const QUOTER_ABI = [
-  `function quoteExactInputSingle(tuple(${KEY_T} poolKey, bool zeroForOne, uint128 exactAmount, bytes hookData) params) returns (uint256 amountOut, uint256 gasEstimate)`,
-  `function quoteExactOutputSingle(tuple(${KEY_T} poolKey, bool zeroForOne, uint128 exactAmount, bytes hookData) params) returns (uint256 amountIn, uint256 gasEstimate)`,
-];
-const STATEVIEW_ABI = ["function getSlot0(bytes32) view returns (uint160 sqrtPriceX96, int24 tick, uint24 protocolFee, uint24 lpFee)", "function getLiquidity(bytes32) view returns (uint128)"];
-
-const rp = new ethers.JsonRpcProvider(CFG.rpcUrl, CFG.chainId, { staticNetwork: true, batchMaxCount: 1 });
-const factoryR = new ethers.Contract(CFG.factory, FACTORY_ABI, rp);
-const coder = ethers.AbiCoder.defaultAbiCoder();
-const COINFEE = new Map(); // coin -> its pool fee (hundredths of a bip), fixed at launch
-const keyOf = (coin) => [ethers.ZeroAddress, coin, COINFEE.get(coin) ?? 30000, 200, ethers.ZeroAddress];
-const pct = (x) => (Math.round(x * 100) / 100).toString(); // 0.9999 -> "1"
-const poolIdOf = (coin) => ethers.keccak256(coder.encode(["address", "address", "uint24", "int24", "address"], keyOf(coin)));
-
-// ---------------------------------------------------------------- formatting
-const E18 = 10n ** 18n;
-function fmtUnits(v, max = 6) {
-  v = BigInt(v);
-  const neg = v < 0n; if (neg) v = -v;
-  const whole = v / E18, frac = v % E18;
-  let f = frac.toString().padStart(18, "0").slice(0, max).replace(/0+$/, "");
-  if (whole === 0n && !f && frac > 0n) return (neg ? "-" : "") + "<0." + "0".repeat(max - 1) + "1";
-  return (neg ? "-" : "") + whole.toLocaleString("en-US") + (f ? "." + f : "");
-}
-const fmtEth = (v, max = 6) => fmtUnits(v, max) + " ETH";
-const plural = (n, w) => `${n} ${w}${Number(n) === 1 ? "" : "s"}`;
-function timeLeft(sec) {
-  if (sec <= 0) return "ended";
-  const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = Math.floor(sec % 60);
-  return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : m ? `${m}m ${s}s` : `${s}s`;
-}
-// Mint timers follow the chain's clock, not the device's (a phone clock can be off by minutes or hours).
-let clockOffset = 0;
-const now = () => Math.floor(Date.now() / 1000 + clockOffset);
-async function syncClock() {
-  try { const b = await rp.getBlock("latest"); if (b) clockOffset = b.timestamp - Date.now() / 1000; } catch {}
-}
-function errMsg(e) {
-  const name = e?.revert?.name || (String(e?.shortMessage || e?.message || "").match(/custom error '(\w+)/) || [])[1];
-  const map = {
-    WrongLaunchFee: "The launch fee changed. Reload and try again.", BadText: "Use letters, numbers and simple punctuation (no quotes or < > &).",
-    BadSupply: "NFT supply must be 2 to 10,000 and coin supply 1 to 1,000,000,000,000.", UnevenSplit: "The coin supply must split evenly between the NFTs.",
-    BadPrice: "Mint price must be between 0.000000001 and 100 ETH.", BadDuration: "Mint duration must be between 5 minutes and 30 days.", BadWalletLimit: "The wallet limit can't be more than the NFT supply.",
-    MintClosed: "The mint has ended.", BadQuantity: "Pick a smaller amount (up to 20 per mint, 50 per conversion).", WrongValue: "Wrong amount of ETH.", SoldOut: "Not that many NFTs left.",
-    WalletLimit: "That would go over the per-wallet limit.", AlreadyFinalized: "Trading is already open.", MintRunning: "The mint is still running.", NotOpen: "Conversions open when trading opens.",
-    NotOwner: "You don't own that NFT.", BadSetting: "One of the settings is out of range.", OwnableUnauthorizedAccount: "Only the owner wallet can change settings.", VaultTooSmall: "Not enough NFTs in the vault right now.", NoPool: "No pool yet.", NothingOwed: "Nothing to withdraw.",
-  };
-  if (map[name]) return map[name];
-  if (e?.code === "ACTION_REJECTED" || e?.info?.error?.code === 4001) return "Rejected in wallet.";
-  if (e?.code === "INSUFFICIENT_FUNDS" || /insufficient funds/i.test(e?.message || "")) return `Not enough ${NET} for this (and gas). ${GET_ETH}`;
-  if (/missing revert data/i.test(e?.shortMessage || e?.message || "")) return `The wallet could not send this. Make sure it is on ${CFG.chainName} and has some ${TESTNET ? "test " : ""}ETH.`;
-  return e?.shortMessage || e?.reason || e?.message || String(e);
-}
-
-// ---------------------------------------------------------------- art (same drawing as NullNFTArt.sol)
-const artCache = new Map();
-function artSvg(seed, id, symbol) {
-  const h = BigInt(ethers.keccak256(coder.encode(["bytes32", "uint256"], [seed, id])));
-  const hue = (BigInt(seed) % 360n).toString();
-  let body = "";
-  for (let y = 0; y < 8; y++) for (let x = 0; x < 4; x++) {
-    const bit = BigInt(y * 4 + x);
-    if (((h >> bit) & 1n) === 0n) continue;
-    const shade = (h >> (32n + bit * 2n)) & 3n;
-    const fill = `hsl(${hue},85%,${(38n + shade * 14n).toString()}%)`;
-    for (const cx of [x, 7 - x]) body += `<rect x="${64 + cx * 48}" y="${64 + y * 48}" width="44" height="44" rx="6" fill="${fill}"/>`;
-  }
-  const label = esc(symbol) + (id ? ` #${id}` : "");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#08090b"/>${body}<text x="64" y="488" font-family="ui-monospace,Menlo,monospace" font-size="22" fill="#eceff1">${label}</text><text x="448" y="488" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="22" font-weight="700" fill="#eceff1">null<tspan fill="#c6ff3d">_</tspan></text></svg>`;
-}
-function artUrl(seed, id, symbol) {
-  const k = seed + ":" + id;
-  if (!artCache.has(k)) artCache.set(k, "data:image/svg+xml;base64," + btoa(artSvg(seed, id, symbol)));
-  return artCache.get(k);
-}
-
-// ---------------------------------------------------------------- wallet
-let signer = null, account = null, wrongNet = false, ethBal = null;
-const DISC_KEY = "null_nft_disconnected";
-const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
-const NET = TESTNET ? `${CFG.chainName} test ETH` : `ETH on ${CFG.chainName}`;
-const walletChain = async () => parseInt(await window.ethereum.request({ method: "eth_chainId" }), 16);
-
-// The wallet must really be on our chain before anything is signed: some wallets ignore a switch request
-// silently, and a transaction would then go to whatever network they are on.
-async function ensureChain() {
-  if ((await walletChain()) === CFG.chainId) { wrongNet = false; return; }
-  const hex = "0x" + CFG.chainId.toString(16);
-  try { await window.ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
-  catch (e) {
-    if (e.code === 4902 || e?.data?.originalError?.code === 4902 || /unrecognized chain|not added|unknown chain/i.test(e.message || "")) {
-      await window.ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: hex, chainName: CFG.chainName, rpcUrls: [CFG.rpcUrl], nativeCurrency: { name: "ETH", symbol: "ETH", decimals: 18 }, blockExplorerUrls: [CFG.explorer] }] });
-    } else if (e.code !== 4001) { /* fall through to the check below */ } else throw e;
-  }
-  if ((await walletChain()) !== CFG.chainId) {
-    wrongNet = true; walletUI();
-    throw new Error(`Your wallet is on another network. Switch it to ${CFG.chainName} (chain ${CFG.chainId}) and try again.`);
-  }
-  wrongNet = false;
-}
-async function connect() {
-  if (!window.ethereum) {
-    location.href = "https://metamask.app.link/dapp/" + location.host + location.pathname;
-    return;
-  }
-  const accs = await window.ethereum.request({ method: "eth_requestAccounts" });
-  if (!accs || !accs.length) throw new Error("No account selected in the wallet.");
-  store.set(DISC_KEY, null);
-  account = accs[0].toLowerCase();
-  walletUI();
-  await ensureChain();
-  signer = await new ethers.BrowserProvider(window.ethereum).getSigner();
-  account = (await signer.getAddress()).toLowerCase();
-  refreshBal();
-  walletUI();
-}
-async function refreshBal() {
-  if (!account) return;
-  try { ethBal = await rp.getBalance(account); } catch {}
-  walletUI();
-}
-function walletUI() {
-  const b = $("connect");
-  b.classList.remove("ghost", "bad");
-  if (!account) { b.textContent = "Connect wallet"; $("wmenu").classList.remove("open"); return; }
-  if (wrongNet) { b.textContent = "Wrong network"; b.classList.add("bad"); }
-  else { b.textContent = short(account); b.classList.add("ghost"); }
-  $("wAddr").textContent = account;
-  feeLine();
-  $("wBal").textContent = wrongNet ? `Switch to ${CFG.chainName}` : ethBal === null ? "" : `${fmtEth(ethBal)} on ${CFG.chainName}`;
-}
-function disconnect() {
-  signer = null; account = null; wrongNet = false; ethBal = null;
-  store.set(DISC_KEY, "1");
-  // MetaMask and some others support revoking the site's access; elsewhere this just forgets the wallet here
-  window.ethereum?.request?.({ method: "wallet_revokePermissions", params: [{ eth_accounts: {} }] }).catch(() => {});
-  walletUI();
-  route();
-  toast("Wallet disconnected");
-}
-async function need() {
-  if (!signer) await connect(); else await ensureChain();
-  if (!signer) throw new Error("Connect your wallet first.");
-  return signer;
-}
-$("connect").onclick = (e) => {
-  e.stopPropagation();
-  if (account && !wrongNet) { $("wmenu").classList.toggle("open"); refreshBal(); return; }
-  connect().then(route).catch((err) => toast(errMsg(err), 6000));
-};
-document.addEventListener("click", (e) => { if (!e.target.closest(".wallet")) $("wmenu").classList.remove("open"); });
-$("wCopy").onclick = async () => { try { await navigator.clipboard.writeText(account); toast("Address copied"); } catch { toast(account, 6000); } $("wmenu").classList.remove("open"); };
-$("wExplorer").onclick = () => { window.open(`${CFG.explorer}/address/${account}`, "_blank", "noopener"); $("wmenu").classList.remove("open"); };
-$("wDisconnect").onclick = () => { $("wmenu").classList.remove("open"); disconnect(); };
-window.ethereum?.on?.("accountsChanged", (accs) => {
-  if (store.get(DISC_KEY) === "1") return;
-  signer = null; account = null;
-  if (accs && accs.length) connect().then(route).catch(() => {}); else { walletUI(); route(); }
-});
-window.ethereum?.on?.("chainChanged", () => location.reload());
-// reconnect silently if the site is already allowed (and the user did not disconnect here)
-if (store.get(DISC_KEY) !== "1") window.ethereum?.request?.({ method: "eth_accounts" }).then((a) => { if (a && a.length) connect().then(route).catch(() => { walletUI(); }); }).catch(() => {});
-
-// Gas use varies a little between the estimate and the real block (coins -> NFT picks a random vault slot),
-// so every transaction gets 25% (+20k) of headroom over the estimate.
-function lowFunds(bal, needed) {
-  return new Error(`Not enough ${NET}: you have ${fmtEth(bal)}, this needs about ${fmtEth(needed)} with gas. ${GET_ETH}`);
-}
-async function call(contract, method, args = [], overrides = {}) {
-  await ensureChain();
-  const to = await contract.getAddress(), data = contract.interface.encodeFunctionData(method, args), value = overrides.value || 0n;
-  const bal = await rp.getBalance(account);
-  let est;
-  try { est = await rp.estimateGas({ from: account, to, data, value }); }
-  catch (e) {
-    const d = e?.data || e?.info?.error?.data;
-    if (typeof d === "string" && d.length >= 10) { let pe = null; try { pe = contract.interface.parseError(d); } catch {} if (pe) throw Object.assign(new Error(pe.name), { revert: { name: pe.name } }); }
-    if (bal < value + 10n ** 13n) throw lowFunds(bal, value + 10n ** 13n);
-    throw e;
-  }
-  const gasLimit = (est * 125n) / 100n + 20000n;
-  const fee = await rp.getFeeData().catch(() => ({}));
-  const needed = value + gasLimit * (fee.maxFeePerGas || fee.gasPrice || 0n);
-  if (bal < needed) throw lowFunds(bal, needed);
-  return contract[method](...args, { ...overrides, gasLimit });
-}
-async function send(label, fn) {
-  const t = await fn();
-  toast(`${label}: waiting for confirmation…`, 60000);
-  const rc = await t.wait();
-  toast(`${label}: done ✓`);
-  refreshBal();
-  return rc;
-}
-
-// ---------------------------------------------------------------- router
-let timer = null;
-// Clean addresses: /, /launch, /c/0x… (old #launch and #c/0x… links are moved over to them).
-function route() {
-  clearInterval(timer);
-  const old = location.hash.replace(/^#\/?/, "");
-  if (old === "launch" || /^c\/0x[0-9a-fA-F]{40}$/.test(old)) history.replaceState(null, "", "/" + old);
-  else if (location.hash) history.replaceState(null, "", location.pathname);
-  const path = location.pathname.replace(/\/+$/, "");
-  if (path === "/launch") return viewLaunch();
-  const m = /^\/c\/(0x[0-9a-fA-F]{40})$/.exec(path);
-  if (m) return viewCollection(m[1]);
-  return viewList();
-}
-function go(path) {
-  if (path !== location.pathname) history.pushState(null, "", path);
-  route();
-  window.scrollTo(0, 0);
-}
-window.addEventListener("popstate", route);
-// Internal links switch pages without a reload
-document.addEventListener("click", (e) => {
-  const a = e.target.closest("a[href]");
-  if (!a || a.target === "_blank" || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-  const href = a.getAttribute("href");
-  if (href === "/" || href === "/launch" || /^\/c\/0x[0-9a-fA-F]{40}$/.test(href)) { e.preventDefault(); go(href); }
-});
-
-// ---------------------------------------------------------------- list
-let LIST = null, TAB = "all";
-async function viewList() {
-  document.title = "null_ — NFTs with their own coin";
-  $("view").innerHTML = `
-    <section class="card hero">
-      <div>
-        <h1>NFTs with their own coin<span>_</span></h1>
-        <p>Launch a collection and pick how many coins it has. Every NFT holds an equal share of them. Holders can turn an NFT into its coins and trade them on Uniswap, or collect coins and turn them back into an NFT.</p>
-        <div class="steps"><span>1 · Mint NFTs</span><span>2 · Pool opens on Uniswap</span><span>3 · NFT ⇄ coins any time</span></div>
-      </div>
-      <a class="btn" href="/launch">Launch a collection</a>
-    </section>
-    <div id="admin"></div>
-    <div class="tabs" id="tabs">
-      <button data-t="all">All</button><button data-t="mint">Minting now</button><button data-t="trade">Trading</button>
-    </div>
-    <div id="grid"><div class="card empty">Loading…</div></div>`;
-  document.querySelectorAll("#tabs button").forEach((b) => { b.classList.toggle("on", b.dataset.t === TAB); b.onclick = () => { TAB = b.dataset.t; viewList(); }; });
-  renderAdmin();
-  try { [LIST] = await Promise.all([factoryR.latest(0, 60), syncClock()]); } catch (e) { $("grid").innerHTML = `<div class="card empty">Couldn't load collections. ${esc(errMsg(e))}</div>`; return; }
-  renderGrid();
-  timer = setInterval(() => factoryR.latest(0, 60).then((l) => { LIST = l; renderGrid(); }).catch(() => {}), 20000);
-}
-// Platform settings: shown only to the factory owner's wallet. They apply to collections launched afterwards.
-async function renderAdmin() {
-  const el = $("admin"); if (!el) return;
-  if (!account) { el.innerHTML = ""; return; }
-  try { await loadSettings(); } catch { return; }
-  if (account !== SETTINGS.owner || !$("admin")) { el.innerHTML = ""; return; }
-  const st = SETTINGS, trade = st.poolFee / 10000;
-  el.innerHTML = `<section class="card" style="margin-bottom:18px">
-    <div class="row between"><h2>Platform settings</h2><span class="badge mutd">Owner only</span></div>
-    <div class="mut small">Changes apply to collections launched after you save. The fee recipient changes for all.</div>
-    <div class="fields2">
-      <div style="grid-column:1/-1"><label for="aRec">Fee recipient</label><input id="aRec" value="${esc(st.feeRecipient)}" autocomplete="off"></div>
-      <div><label for="aLaunch">Launch fee (ETH)</label><input id="aLaunch" inputmode="decimal" value="${ethers.formatEther(st.launchFee)}"></div>
-      <div><label for="aMint">Mint fee (%)</label><input id="aMint" inputmode="decimal" value="${pct(st.mintFeeBps / 100)}"></div>
-      <div><label for="aPool">Mint share into the pool (%)</label><input id="aPool" inputmode="decimal" value="${pct(st.lpBps / 100)}"></div>
-      <div><label for="aTrade">Trading fee (%)</label><input id="aTrade" inputmode="decimal" value="${pct(trade)}"></div>
-      <div><label for="aCreator">Creator's part of it (%)</label><input id="aCreator" inputmode="decimal" value="${pct(trade * st.creatorFeeBps / 10000)}"></div>
-    </div>
-    <div class="err" id="aErr"></div>
-    <button class="wide" id="aSave" style="margin-top:14px">Save settings</button>
-  </section>`;
-  $("aSave").onclick = async () => {
-    $("aErr").textContent = "";
-    try {
-      const rec = $("aRec").value.trim(), mint = Number($("aMint").value), pool = Number($("aPool").value), tr = Number($("aTrade").value), cr = Number($("aCreator").value);
-      if (!ethers.isAddress(rec)) throw new Error("Fee recipient must be an address.");
-      let lf; try { lf = ethers.parseEther($("aLaunch").value.trim() || "0"); } catch { throw new Error("Launch fee must be a number of ETH."); }
-      if (!(mint >= 0 && mint <= 20)) throw new Error("Mint fee must be 0 to 20%.");
-      if (!(pool >= 5 && pool <= 50)) throw new Error("Mint share into the pool must be 5 to 50%.");
-      if (!(tr >= 0.01 && tr <= 10)) throw new Error("Trading fee must be 0.01 to 10%.");
-      if (!(cr >= 0 && cr <= tr)) throw new Error("The creator's part can't be more than the trading fee.");
-      const s = await need();
-      $("aSave").disabled = true;
-      const args = [rec, lf, Math.round(mint * 100), Math.round(pool * 100), Math.round((cr / tr) * 10000), Math.round(tr * 10000)];
-      await send("Settings saved", () => call(new ethers.Contract(CFG.factory, FACTORY_ABI, s), "setSettings", args));
-      SETTINGS = null; renderAdmin();
-    } catch (e) { $("aErr").textContent = errMsg(e); }
-    finally { if ($("aSave")) $("aSave").disabled = false; }
-  };
-}
-function status(c) {
-  if (c.finalized) return c.minted > 0n ? "trade" : "ended";
-  if (Number(c.mintEnd) <= now() || c.minted >= c.publicCap) return "closing";
-  return "mint";
-}
-function renderGrid() {
-  const g = $("grid"); if (!g) return;
-  const items = LIST.filter((c) => TAB === "all" || (TAB === "mint" ? ["mint", "closing"].includes(status(c)) : status(c) === "trade"));
-  if (!items.length) { g.innerHTML = `<div class="card empty">${LIST.length ? "Nothing here right now." : 'No collections yet. <a href="/launch">Launch the first one →</a>'}</div>`; return; }
-  g.innerHTML = `<div class="grid">${items.map((c) => {
-    const st = status(c), pct = c.publicCap > 0n ? Number((c.minted * 1000n) / c.publicCap) / 10 : 0;
-    const badge = st === "mint" ? `<span class="badge">Minting · ${timeLeft(Number(c.mintEnd) - now())}</span>` : st === "trade" ? '<span class="badge trade">Trading</span>' : st === "closing" ? '<span class="badge mutd">Opening soon</span>' : '<span class="badge mutd">Ended</span>';
-    return `<a class="tile" href="/c/${c.collection}"><img alt="" src="${artUrl(c.seed, 0, c.symbol)}"><div class="b">
-      <div class="row between" style="gap:6px"><div class="nm">${esc(c.name)}</div>${officialTag(c.collection)}</div>
-      <div class="row between wrap small" style="margin-top:2px;gap:4px 8px"><span class="mut mono">$${esc(c.symbol)}</span>${badge}</div>
-      <div class="small" style="margin-top:8px">${fmtEth(c.mintPrice)} <span class="mut">· holds ${fmtUnits(c.perNFT)}</span></div>
-      ${st === "mint" || st === "closing" ? `<div class="bar"><i style="width:${Math.min(100, pct)}%"></i></div><div class="tiny mut" style="margin-top:5px">${c.minted}/${c.publicCap} minted</div>` : `<div class="tiny mut" style="margin-top:8px">${c.totalNFTs} NFTs · ${c.vaultSize} in vault</div>`}
-    </div></a>`;
-  }).join("")}</div>`;
-}
-
-// ---------------------------------------------------------------- launch
-let SETTINGS = null;
-async function loadSettings() {
-  const [launchFee, mintFeeBps, lpBps, creatorFeeBps, poolFee, owner, feeRecipient] = await Promise.all([factoryR.launchFee(), factoryR.mintFeeBps(), factoryR.lpBps(), factoryR.creatorFeeBps(), factoryR.poolFee(), factoryR.owner(), factoryR.feeRecipient()]);
-  SETTINGS = { launchFee, mintFeeBps: Number(mintFeeBps), lpBps: Number(lpBps), creatorFeeBps: Number(creatorFeeBps), poolFee: Number(poolFee), owner: owner.toLowerCase(), feeRecipient };
-  return SETTINGS;
-}
-async function viewLaunch() {
-  document.title = "Launch a collection — null_";
-  $("view").innerHTML = `
-    <a class="back" href="/">← All collections</a>
-    <div class="two">
-      <section class="card">
-        <h2>Launch an NFT collection</h2>
-        <div class="mut small">Each NFT holds an equal share of the coins. The pool opens on Uniswap when the mint ends.</div>
-        <div class="fields2">
-          <div><label for="fName">Name</label><input id="fName" maxlength="32" placeholder="Null Cats" autocomplete="off"></div>
-          <div><label for="fSym">Symbol</label><input id="fSym" maxlength="12" placeholder="NCAT" autocomplete="off" autocapitalize="characters"></div>
-          <div><label for="fNft">NFT supply</label><input id="fNft" inputmode="numeric" value="100"></div>
-          <div><label for="fCoin">Coin supply</label><input id="fCoin" inputmode="numeric" value="1000000"></div>
-          <div><label for="fPrice">Mint price (ETH)</label><input id="fPrice" inputmode="decimal" value="0.001"></div>
-          <div><label for="fDur">Mint stays open for</label><select id="fDur"><option value="3600">1 hour</option><option value="21600">6 hours</option><option value="86400" selected>24 hours</option><option value="259200">3 days</option><option value="604800">7 days</option></select></div>
-        </div>
-        <label for="fMax">Max per wallet <span style="text-transform:none">(optional)</span></label><input id="fMax" inputmode="numeric" placeholder="No limit">
-        <div class="err" id="fErr"></div>
-        <button class="wide" id="fGo" style="margin-top:16px">Launch collection</button>
-        <div class="hint" id="fFee" style="text-align:center;margin-top:8px"></div>
-      </section>
-      <section class="card pv">
-        <div class="row" style="gap:14px;align-items:flex-start"><img id="pvArt" alt=""><div><div style="font-weight:700" id="pvName">Null Cats</div><div class="mut mono small" id="pvSym">$NCAT</div><div class="tiny mut" style="margin-top:6px">Every NFT gets its own pattern, drawn on-chain in one color per collection.</div></div></div>
-        <div style="margin-top:14px" id="pvRows"></div>
-      </section>
-    </div>`;
-  const seed = ethers.hexlify(ethers.randomBytes(32));
-  try { if (!SETTINGS) await loadSettings(); }
-  catch (e) { $("fErr").textContent = "Couldn't read the launch settings: " + errMsg(e); return; }
-  feeLine();
-  const ids = ["fName", "fSym", "fNft", "fCoin", "fPrice", "fDur", "fMax"];
-  ids.forEach((id) => ($(id).oninput = () => preview(seed)));
-  $("fSym").addEventListener("input", () => { const p = $("fSym").selectionStart; $("fSym").value = $("fSym").value.toUpperCase(); $("fSym").setSelectionRange(p, p); });
-  $("fGo").onclick = () => doLaunch();
-  preview(seed);
-}
-function feeLine() {
-  const el = $("fFee"); if (!el || !SETTINGS) return;
-  let t = SETTINGS.launchFee > 0n ? `Launch fee: ${fmtEth(SETTINGS.launchFee)}` : "No launch fee.";
-  if (account && ethBal !== null) {
-    t += ` · You have ${fmtEth(ethBal)} on ${CFG.chainName}`;
-    if (ethBal < SETTINGS.launchFee + 10n ** 13n) t += ". " + GET_ETH;
-  }
-  el.textContent = t;
-  el.style.color = account && ethBal !== null && ethBal < SETTINGS.launchFee + 10n ** 13n ? "var(--red)" : "";
-}
-const TEXT_OK = /^[\x20-\x7e]+$/;
-function readForm() {
-  const name = $("fName").value.trim(), symbol = $("fSym").value.trim();
-  const nft = Number($("fNft").value.replace(/[, _]/g, "")), coin = $("fCoin").value.replace(/[, _]/g, "");
-  const max = $("fMax").value.trim() ? Number($("fMax").value.replace(/[, _]/g, "")) : 0;
-  let price = null; try { price = ethers.parseEther($("fPrice").value.trim() || "0"); } catch {}
-  const p = { name, symbol, nftSupply: nft, coinSupply: coin, mintPrice: price, duration: Number($("fDur").value), maxPerWallet: max };
-  let err = "";
-  if (!name || !symbol) err = "Enter a name and a symbol.";
-  else if (!TEXT_OK.test(name + symbol) || /["\\<>&]/.test(name + symbol)) err = "Use letters, numbers and simple punctuation (no quotes or < > &).";
-  else if (!Number.isInteger(nft) || nft < 2 || nft > 10000) err = "NFT supply must be a whole number from 2 to 10,000.";
-  else if (!/^\d+$/.test(coin) || BigInt(coin) < 1n || BigInt(coin) > 10n ** 12n) err = "Coin supply must be a whole number from 1 to 1,000,000,000,000.";
-  else if ((BigInt(coin) * E18) % BigInt(nft) !== 0n) err = `${Number(coin).toLocaleString("en-US")} coins don't split evenly between ${nft.toLocaleString("en-US")} NFTs. Try a coin supply that divides by ${nft}.`;
-  else if (price === null || price < 10n ** 9n || price > 100n * E18) err = "Mint price must be between 0.000000001 and 100 ETH.";
-  else if (!Number.isInteger(max) || max < 0 || max > nft) err = "Max per wallet must be a whole number up to the NFT supply.";
-  return { p, err };
-}
-function capFor(n, lpBps) {
-  const pool = (m) => (m === 0 ? 0 : Math.max(1, Math.floor((m * lpBps) / 10000)));
-  let m = Math.floor((n * 10000) / (10000 + lpBps));
-  while (m > 0 && m + pool(m) > n) m--;
-  while (m + 1 + pool(m + 1) <= n) m++;
-  return { cap: m, pool: pool(m) };
-}
-function preview(seed) {
-  const { p, err } = readForm();
-  const sym = (p.symbol || "NCAT").slice(0, 12);
-  $("pvName").textContent = p.name || "Null Cats";
-  $("pvSym").textContent = "$" + sym;
-  $("pvArt").src = artUrl(seed, 1, sym);
-  $("fErr").textContent = err;
-  $("fGo").disabled = Boolean(err);
-  if (err || !SETTINGS) { $("pvRows").innerHTML = ""; return; }
-  const per = (BigInt(p.coinSupply) * E18) / BigInt(p.nftSupply);
-  const { cap, pool } = capFor(p.nftSupply, SETTINGS.lpBps);
-  const raise = p.mintPrice * BigInt(cap);
-  const platform = (raise * BigInt(SETTINGS.mintFeeBps)) / 10000n;
-  const poolEth = p.mintPrice * BigInt(pool);
-  const creator = raise - platform - poolEth;
-  const coinPrice = (p.mintPrice * E18) / per; // wei per whole coin
-  $("pvRows").innerHTML = [
-    ["Each NFT holds", `${fmtUnits(per)} ${esc(sym)}`],
-    ["Public mint", `${cap.toLocaleString("en-US")} NFTs × ${fmtEth(p.mintPrice)}`],
-    ["Pool opens with", `${plural(pool, "NFT")}' coins + ${fmtEth(poolEth)}`],
-    ["Starting price", `1 ${esc(sym)} = ${fmtEth(coinPrice, 9)}`],
-    ["You get if it sells out", `${fmtEth(creator)}`],
-    ["Trading fee", `${pct(SETTINGS.poolFee / 10000)}% per trade: ${pct((SETTINGS.poolFee / 10000) * SETTINGS.creatorFeeBps / 10000)}% to you`],
-  ].map(([k, v]) => `<div class="kv"><span class="mut">${k}</span><b>${v}</b></div>`).join("") +
-  `<div class="tiny mut" style="margin-top:10px">If it doesn't sell out, the mint closes when the timer ends and the pool opens with what was minted. ${SETTINGS.mintFeeBps / 100}% of the mint goes to null_.</div>`;
-}
-async function doLaunch() {
-  const { p, err } = readForm();
-  if (err) { $("fErr").textContent = err; return; }
-  const btn = $("fGo");
-  try {
-    btn.disabled = true; btn.textContent = "Check your wallet…";
-    const s = await need();
-    const f = new ethers.Contract(CFG.factory, FACTORY_ABI, s);
-    const fee = await factoryR.launchFee();
-    const args = { ...p, coinSupply: BigInt(p.coinSupply) };
-    const rc = await send("Launch", () => call(f, "createCollection", [args], { value: fee }));
-    const ev = rc.logs.map((l) => { try { return f.interface.parseLog(l); } catch { return null; } }).find((x) => x && x.name === "CollectionCreated");
-    LIST = null;
-    go(ev ? `/c/${ev.args.collection}` : "/");
-  } catch (e) {
-    $("fErr").textContent = errMsg(e);
-  } finally { btn.disabled = false; btn.textContent = "Launch collection"; }
-}
-
-// ---------------------------------------------------------------- collection
-const S = { addr: null, info: null, my: [], sel: new Set(), side: "buy", bal: { eth: 0n, coin: 0n }, price: null, pending: null, nftSell: null, poolCoins: null, buyN: 1, creatorBps: null };
-async function viewCollection(addr) {
-  addr = ethers.getAddress(addr);
-  if (S.addr !== addr) Object.assign(S, { addr, info: null, my: [], sel: new Set(), side: "buy", price: null, pending: null, nftSell: null, poolCoins: null, buyN: 1, creatorBps: null });
-  $("view").innerHTML = `<a class="back" href="/">← All collections</a><div id="colBody"><div class="card empty">Loading…</div></div>`;
-  await refresh();
-  timer = setInterval(() => refresh(true), 15000);
-}
-const KNOWN = new Map(); // address -> launched by our factory?
-async function refresh(quiet) {
-  const col = new ethers.Contract(S.addr, COLLECTION_ABI, rp);
-  // Only collections launched by our factory are shown: any other contract could imitate the page.
-  if (!KNOWN.has(S.addr)) { try { KNOWN.set(S.addr, await factoryR.isCollection(S.addr)); } catch (e) { if (!quiet) $("colBody").innerHTML = `<div class="card empty">Couldn't load this collection. ${esc(errMsg(e))}</div>`; return; } }
-  if (!KNOWN.get(S.addr)) { clearInterval(timer); document.title = "null_ — NFTs with their own coin"; $("colBody").innerHTML = '<div class="card empty">This isn\'t a null_ collection. <a href="/">See all collections →</a></div>'; return; }
-  try {
-    [S.info] = await Promise.all([col.info(), syncClock()]);
-  } catch (e) { if (!quiet) $("colBody").innerHTML = `<div class="card empty">Couldn't load this collection. ${esc(errMsg(e))}</div>`; return; }
-  const c = S.info;
-  if (!COINFEE.has(c.coin) || S.creatorBps == null) {
-    try {
-      const [fee, cb] = await Promise.all([factoryR.feeOf(c.coin), factoryR.creatorFeeBpsOf(S.addr)]);
-      COINFEE.set(c.coin, Number(fee)); S.creatorBps = Number(cb);
-    } catch {}
-  }
-  const tasks = [];
-  if (account) {
-    tasks.push(rp.getBalance(account).then((v) => (S.bal.eth = v)));
-    tasks.push(new ethers.Contract(c.coin, COIN_ABI, rp).balanceOf(account).then((v) => (S.bal.coin = v)));
-    tasks.push(col.mintedBy(account).then((v) => (S.mintedBy = v)));
-    tasks.push(loadMine(col));
-  }
-  if (c.finalized && c.minted > 0n) {
-    const sv = new ethers.Contract(CFG.v4.stateView, STATEVIEW_ABI, rp), pid = poolIdOf(c.coin);
-    tasks.push(Promise.all([sv.getSlot0(pid), sv.getLiquidity(pid)]).then(([[sp], L]) => { S.price = sp; S.poolCoins = sp > 0n ? (L * sp) >> 96n : 0n; }).catch(() => {}));
-    tasks.push(factoryR.collectFees.staticCall(S.addr).then(([e, k]) => (S.pending = { eth: e, coins: k })).catch(() => (S.pending = null)));
-    tasks.push(new ethers.Contract(CFG.v4.quoter, QUOTER_ABI, rp).quoteExactInputSingle.staticCall([keyOf(c.coin), false, c.perNFT, "0x"]).then(([out]) => (S.nftSell = out)).catch(() => (S.nftSell = null)));
-  }
-  await Promise.all(tasks.map((t) => t.catch(() => {})));
-  if (!document.getElementById("colBody")) return;
-  if (quiet && document.activeElement && ["INPUT", "SELECT"].includes(document.activeElement.tagName)) { renderStatsOnly(); return; }
-  render();
-}
-async function loadMine(col) {
-  const total = Number(S.info.totalNFTs), out = [];
-  for (let from = 1; from <= total; from += 2000) out.push(...(await col.ownedIds(account, from, 2000)).map(Number));
-  S.my = out;
-  for (const id of [...S.sel]) if (!out.includes(id)) S.sel.delete(id);
-}
-// coins per ETH in the pool, as a float
-const poolPrice = () => (S.price ? Number((S.price * S.price * 10n ** 12n) >> 192n) / 1e12 : null);
-function nftValue() {
-  const p = poolPrice(); if (!p) return null;
-  return Number(ethers.formatEther(S.info.perNFT)) / p; // ETH per NFT at the pool price
-}
-function renderStatsOnly() {
-  const el = $("stats"); if (el) el.innerHTML = statsHtml();
-}
-function statsHtml() {
-  const c = S.info;
-  const cells = [
-    ["Mint price", fmtEth(c.mintPrice)],
-    ["Each NFT holds", `${fmtUnits(c.perNFT)} ${esc(c.symbol)}`],
-    // what you would really get for one NFT's coins now (price impact included), not spot price x coins
-    c.finalized ? ["1 NFT's coins sell for", S.nftSell === null ? "—" : fmtEth(S.nftSell, 8)] : ["Minted", `${c.minted} / ${c.publicCap}`],
-    c.finalized ? ["NFTs / in vault", `${c.totalNFTs} / ${c.vaultSize}`] : ["Mint ends", Number(c.mintEnd) > now() ? `in ${timeLeft(Number(c.mintEnd) - now())}` : "ended"],
+  const profile = `https://x.com/${ACCOUNT}`;
+  const post = POST_ID ? `https://x.com/${ACCOUNT}/status/${POST_ID}` : profile;
+  const TASKS = [
+    { id: "notif", title: `Follow @${ACCOUNT}`, sub: "Then tap the bell to turn on notifications", url: profile },
+    { id: "like", title: "Like the post", sub: POST_ID ? "Tap the heart" : "Like the pinned post", url: POST_ID ? `https://x.com/intent/like?tweet_id=${POST_ID}` : post },
+    { id: "rt", title: "Repost it", sub: POST_ID ? "Share it with your followers" : "Repost the pinned post", url: POST_ID ? `https://x.com/intent/retweet?tweet_id=${POST_ID}` : post },
+    { id: "reply", title: "Comment", sub: "Write your own reply, anything you like", url: POST_ID ? `https://x.com/intent/post?in_reply_to=${POST_ID}` : post },
   ];
-  return cells.map(([k, val]) => `<div class="stat"><div class="k">${k}</div><div class="v">${val}</div></div>`).join("");
-}
-function render() {
-  const c = S.info, st = status(c), x = CFG.explorer;
-  document.title = `${c.name} — null_`;
-  const badge = st === "mint" ? '<span class="badge">Minting</span>' : st === "trade" ? '<span class="badge trade">Trading</span>' : st === "closing" ? '<span class="badge mutd">Mint closed</span>' : '<span class="badge mutd">Ended</span>';
-  $("colBody").innerHTML = `
-    <div class="col">
-      <section>
-        <img class="art" alt="" src="${artUrl(c.seed, 0, c.symbol)}">
-        <div class="stats" id="stats">${statsHtml()}</div>
-      </section>
-      <section class="panels">
-        <div class="card">
-          <div class="row between wrap"><h1 style="font-size:28px">${esc(c.name)}</h1><div class="row" style="gap:6px">${officialTag(c.collection)}${badge}</div></div>
-          <div class="mut small" style="margin-top:6px"><span class="mono">$${esc(c.symbol)}</span> · by <a href="${x}/address/${c.creator}" target="_blank" rel="noopener">${short(c.creator)}</a>
-          · <a href="${x}/address/${c.collection}" target="_blank" rel="noopener">NFT contract</a> · <a href="${x}/address/${c.coin}" target="_blank" rel="noopener">Coin</a></div>
-          <div class="small" style="margin-top:10px">Every NFT holds <b>${fmtUnits(c.perNFT)} ${esc(c.symbol)}</b>. Turn an NFT into its coins and trade them, or turn ${fmtUnits(c.perNFT)} ${esc(c.symbol)} back into a random NFT from the vault.</div>
-        </div>
-        ${st === "mint" ? mintPanel() : ""}
-        ${st === "closing" ? closePanel() : ""}
-        ${st === "mint" || st === "closing" ? payoutPanel() : ""}
-        ${st === "trade" ? buyPanel() + tradePanel() + convertPanel() + feesPanel() : ""}
-        ${st === "ended" ? '<div class="card mut">This mint ended with no NFTs sold.</div>' : ""}
-      </section>
-    </div>`;
-  wire();
-}
-// Where the mint money goes. Nothing is paid until the mint closes: on the last sale, or when the timer ends and someone opens trading.
-function payoutPanel() {
-  const c = S.info, cap = c.publicCap, k = c.nftSupply - cap, rev = cap * c.mintPrice;
-  const fee = rev * c.mintFeeBps / 10000n, pool = k * c.mintPrice > rev - fee ? rev - fee : k * c.mintPrice, creator = rev - fee - pool;
-  return `<div class="card"><h2>When do mint payouts happen?</h2>
-    <div class="small" style="margin-top:6px">The mint money stays locked in the NFT contract until the mint closes. Nobody can take it out early.</div>
-    <div class="small" style="margin-top:8px"><b>Sells out:</b> the last mint opens the Uniswap pool and pays everyone in the same transaction.<br><b>Timer ends:</b> anyone can press "Open trading" (it costs only gas); the pool opens and payouts go out.</div>
-    <div class="small" style="margin-top:8px">If all ${cap} NFTs sell (${fmtEth(rev)}): <b>${fmtEth(fee)}</b> (${Number(c.mintFeeBps) / 100}%) to null_, <b>${fmtEth(pool)}</b> into the pool with ${k} NFTs' coins, <b>${fmtEth(creator)}</b> to the creator.</div></div>`;
-}
-function mintLeft() {
-  const c = S.info;
-  let left = Number(c.publicCap - c.minted);
-  if (c.maxPerWallet > 0n && account) left = Math.min(left, Number(c.maxPerWallet - (S.mintedBy || 0n)));
-  return Math.max(0, Math.min(20, left));
-}
-function mintPanel() {
-  const c = S.info, pct = Number((c.minted * 1000n) / c.publicCap) / 10, max = mintLeft();
-  return `<div class="card">
-    <div class="row between"><h2>Mint</h2><span class="mut small">${timeLeft(Number(c.mintEnd) - now())} left</span></div>
-    <div class="bar"><i style="width:${pct}%"></i></div>
-    <div class="row between small" style="margin-top:6px"><span>${c.minted} / ${c.publicCap} minted</span><span class="mut">${c.maxPerWallet > 0n ? `max ${c.maxPerWallet} per wallet` : ""}</span></div>
-    <div class="qty" style="margin-top:14px"><button class="ghost" id="qMinus">−</button><input id="qty" value="1" inputmode="numeric"><button class="ghost" id="qPlus">+</button></div>
-    <button class="wide" id="mintBtn" style="margin-top:12px" ${max ? "" : "disabled"}>Mint</button>
-    <div class="quote" id="mintNote"></div>
-    <div class="err" id="mintErr"></div>
-  </div>`;
-}
-function closePanel() {
-  return `<div class="card"><h2>The mint is closed</h2><div class="mut small">Open trading to put the pool on Uniswap and pay out the mint. Anyone can do it; it costs only gas.</div>
-    <button class="wide" id="finBtn" style="margin-top:12px">Open trading</button><div class="err" id="finErr"></div></div>`;
-}
-// How many NFTs can be bought right now: limited by the vault and by the coins in the pool
-// (buying a pool's last coins costs ever more, so keep a 5% margin). Coins the buyer already holds count too.
-function buyMax() {
-  const c = S.info, per = c.perNFT;
-  if (per === 0n) return 0;
-  const fromPool = S.poolCoins === null ? 0n : (S.poolCoins * 95n) / 100n;
-  const byCoins = Number((fromPool + (account ? S.bal.coin : 0n)) / per);
-  return Math.max(0, Math.min(20, Number(c.vaultSize), byCoins));
-}
-function buyPanel() {
-  const c = S.info, max = buyMax();
-  if (S.buyN > max) S.buyN = Math.max(1, max);
-  const why = Number(c.vaultSize) === 0 ? "The vault is empty right now: every NFT is held by someone."
-    : max === 0 ? `The pool doesn't hold one NFT's worth of ${esc(c.symbol)} right now (${fmtUnits(S.poolCoins || 0n)} of ${fmtUnits(c.perNFT)} needed).` : "";
-  return `<div class="card">
-    <div class="row between"><h2>Buy NFTs</h2><span class="mut tiny">${c.vaultSize} in the vault</span></div>
-    <div class="mut small">Pick how many. You pay what their coins cost in the pool, and get random NFTs from the vault.</div>
-    ${why ? `<div class="small" style="margin-top:12px">${why}</div>` : `
-    <div class="qty" style="margin-top:14px"><button class="ghost" id="bMinus">−</button><input id="bQty" value="${S.buyN}" inputmode="numeric"><button class="ghost" id="bPlus">+</button></div>
-    <div class="tiny mut" style="margin-top:6px">Up to ${plural(max, "NFT")} right now.</div>
-    <div class="quote" id="bQuote"></div>
-    <button class="wide" id="bBtn" style="margin-top:10px">Buy</button>
-    <div class="tiny mut" style="margin-top:8px">Two confirmations: buy the coins, then turn them into NFTs. Each extra NFT costs a bit more, like any pool.</div>
-    <div id="bGot"></div>`}
-    <div class="err" id="bErr"></div>
-  </div>`;
-}
-let buyQuoteN = 0, buyQuoteEth = null;
-async function buyQuote() {
-  const c = S.info, n = S.buyN, el = $("bQuote"); if (!el) return;
-  buyQuoteEth = null; $("bBtn").disabled = true;
-  const need = c.perNFT * BigInt(n) - (account ? S.bal.coin : 0n);
-  if (need <= 0n) { buyQuoteEth = 0n; buyQuoteN = n; el.innerHTML = `You already hold enough ${esc(c.symbol)}: no ETH needed.`; $("bBtn").textContent = `Get ${plural(n, "NFT")}`; $("bBtn").disabled = false; return; }
-  el.textContent = "Working out the price…";
-  try {
-    const [eth] = await new ethers.Contract(CFG.v4.quoter, QUOTER_ABI, rp).quoteExactOutputSingle.staticCall([keyOf(c.coin), true, need, "0x"]);
-    if (S.buyN !== n) return;
-    buyQuoteEth = eth; buyQuoteN = n;
-    el.innerHTML = `Total <b class="mono">${fmtEth(eth, 8)}</b>${n > 1 ? ` · about ${fmtEth(eth / BigInt(n), 8)} each` : ""}${account && S.bal.coin > 0n ? ` <span class="tiny">(your ${fmtUnits(S.bal.coin)} ${esc(c.symbol)} count too)</span>` : ""}`;
-    $("bBtn").textContent = `Buy ${plural(n, "NFT")} for ${fmtEth(eth, 6)}`;
-    $("bBtn").disabled = false;
-  } catch (e) { el.textContent = "Couldn't price this: " + errMsg(e); }
-}
-async function buyNfts() {
-  const c = S.info, n = S.buyN, btn = $("bBtn");
-  $("bErr").textContent = "";
-  try {
-    const s = await need();
-    btn.disabled = true;
-    const col = new ethers.Contract(S.addr, COLLECTION_ABI, s);
-    const coinBal = await new ethers.Contract(c.coin, COIN_ABI, rp).balanceOf(account);
-    const coinsNeeded = c.perNFT * BigInt(n) - coinBal;
-    if (coinsNeeded > 0n) {
-      const [eth] = await new ethers.Contract(CFG.v4.quoter, QUOTER_ABI, rp).quoteExactOutputSingle.staticCall([keyOf(c.coin), true, coinsNeeded, "0x"]);
-      const maxIn = (eth * 103n) / 100n; // 3% room for price movement; the unused ETH comes straight back
-      const params = coder.encode([`tuple(${KEY_T},bool,uint128,uint128,bytes)`], [[keyOf(c.coin), true, coinsNeeded, maxIn, "0x"]]);
-      const swap = coder.encode(["bytes", "bytes[]"], ["0x080c0f", [params, coder.encode(["address", "uint256"], [ethers.ZeroAddress, maxIn]), coder.encode(["address", "uint256"], [c.coin, coinsNeeded])]]);
-      const sweep = coder.encode(["address", "address", "uint160"], [ethers.ZeroAddress, account, 0]); // send unused ETH back
-      const router = new ethers.Contract(CFG.v4.universalRouter, ROUTER_ABI, s);
-      await send(`Buying the coins (1/2)`, () => call(router, "execute", ["0x1004", [swap, sweep], now() + 900], { value: maxIn }));
+
+  const $ = (id) => document.getElementById(id);
+  const steps = [...document.querySelectorAll(".step")];
+
+  function open(n) {
+    steps.forEach((s) => s.classList.toggle("open", +s.dataset.step === n));
+    const el = steps[n - 1];
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      setTimeout(() => el.querySelector("input")?.focus({ preventScroll: true }), 350);
     }
-    let rc;
-    try { rc = await send(`Turning coins into ${plural(n, "NFT")} (2/2)`, () => call(col, "toNFTs", [n])); }
-    catch (e) { await refresh(); throw new Error(`You have the coins now, but turning them into NFTs failed: ${errMsg(e)} You can try again under "NFT ⇄ coins".`); }
-    const ev = rc.logs.map((l) => { try { return col.interface.parseLog(l); } catch { return null; } }).find((x) => x && x.name === "ToNFTs");
-    await refresh();
-    if (ev && $("bGot")) $("bGot").innerHTML = `<div class="small ok" style="margin-top:10px">You got:</div><div class="got">${ev.args.ids.map((id) => `<img alt="#${id}" title="#${id}" src="${artUrl(c.seed, Number(id), c.symbol)}">`).join("")}</div>`;
-  } catch (e) { if ($("bErr")) $("bErr").textContent = errMsg(e); }
-  finally { if ($("bBtn")) $("bBtn").disabled = false; }
-}
+  }
+  function done(n, meta) {
+    steps[n - 1].classList.add("done");
+    $("m" + n).textContent = meta;
+  }
 
-function tradePanel() {
-  const c = S.info;
-  return `<div class="card">
-    <div class="row between"><h2>Trade $${esc(c.symbol)}</h2><span class="mut tiny">Uniswap v4 · ${pct((COINFEE.get(c.coin) ?? 30000) / 10000)}% fee</span></div>
-    <div class="seg" style="margin-top:10px"><button id="sBuy" class="${S.side === "buy" ? "on" : ""}">Buy</button><button id="sSell" class="${S.side === "sell" ? "on" : ""}">Sell</button></div>
-    <label for="amt">${S.side === "buy" ? "You pay (ETH)" : `You sell (${esc(c.symbol)})`}</label>
-    <input id="amt" inputmode="decimal" placeholder="0.0">
-    <div class="row between tiny mut" style="margin-top:6px"><span>Balance: ${S.side === "buy" ? `${fmtEth(S.bal.eth)} (${esc(CFG.chainName)})` : `${fmtUnits(S.bal.coin)} ${esc(c.symbol)}`}</span>${S.side === "sell" && S.bal.coin > 0n ? '<button class="link" id="amtMax">Max</button>' : ""}</div>
-    <div class="quote" id="quote"></div>
-    <button class="wide" id="tradeBtn" style="margin-top:10px">${S.side === "buy" ? "Buy" : "Sell"}</button>
-    <div class="tiny mut" style="margin-top:8px">Up to 3% price movement allowed. Coins also trade anywhere Uniswap v4 is supported.</div>
-    <div class="err" id="tradeErr"></div>
-  </div>`;
-}
-function convertPanel() {
-  const c = S.info, per = c.perNFT;
-  const canNfts = per > 0n ? Number(S.bal.coin / per) : 0, maxBack = Math.min(50, canNfts, Number(c.vaultSize));
-  const mine = S.my.length;
-  return `<div class="card">
-    <h2>NFT ⇄ coins</h2>
-    <div class="mut small">1 NFT = ${fmtUnits(per)} ${esc(c.symbol)}, both ways.</div>
-    <div style="margin-top:14px" class="row between"><b class="small">Your NFTs (${mine})</b>${mine ? `<button class="link" id="selAll">${S.sel.size === Math.min(mine, 50) ? "Clear" : "Select all"}</button>` : ""}</div>
-    ${!account ? '<div class="mut small" style="margin-top:6px">Connect your wallet to see your NFTs.</div>' : mine ? `<div class="nfts" id="nfts">${S.my.slice(0, 300).map((id) => `<div class="nft ${S.sel.has(id) ? "sel" : ""}" data-id="${id}"><img alt="" loading="lazy" src="${artUrl(c.seed, id, c.symbol)}"><span class="id">#${id}</span></div>`).join("")}</div>` : '<div class="mut small" style="margin-top:6px">You have no NFTs from this collection.</div>'}
-    <button class="wide" id="toCoinsBtn" style="margin-top:12px" ${S.sel.size ? "" : "disabled"}>${S.sel.size ? `Turn ${plural(S.sel.size, "NFT")} into ${fmtUnits(per * BigInt(S.sel.size))} ${esc(c.symbol)}` : "Pick NFTs to turn into coins"}</button>
-    <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
-      <b class="small">Coins → NFT</b>
-      <div class="mut small" style="margin-top:2px">You have ${fmtUnits(S.bal.coin)} ${esc(c.symbol)} · ${c.vaultSize} NFTs in the vault</div>
-      <div class="qty" style="margin-top:10px"><button class="ghost" id="nMinus">−</button><input id="nBack" value="${maxBack ? 1 : 0}" inputmode="numeric"><button class="ghost" id="nPlus">+</button></div>
-      <button class="wide ghost" id="toNftsBtn" style="margin-top:10px" ${maxBack ? "" : "disabled"}>${maxBack ? `Turn ${fmtUnits(per)} ${esc(c.symbol)} into 1 NFT` : canNfts ? "The vault is empty" : `You need ${fmtUnits(per)} ${esc(c.symbol)} for 1 NFT`}</button>
-      <div id="gotNfts"></div>
-    </div>
-    <div class="err" id="convErr"></div>
-  </div>`;
-}
-function feeSplitText() {
-  const fee = (COINFEE.get(S.info.coin) ?? 30000) / 10000, cb = S.creatorBps ?? 3333;
-  return `${pct((fee * cb) / 10000)}% to the creator, ${pct(fee - (fee * cb) / 10000)}% to null_`;
-}
-function feesPanel() {
-  const c = S.info, p = S.pending;
-  if (!p) return "";
-  const has = p.eth > 0n || p.coins > 0n;
-  return `<div class="card">
-    <div class="row between"><h2>Trading fees</h2><span class="mut tiny">${feeSplitText()}</span></div>
-    <div class="small" style="margin-top:6px">${has ? `Waiting to be paid out: <b class="mono">${fmtEth(p.eth, 8)}</b> + <b class="mono">${fmtUnits(p.coins)} ${esc(c.symbol)}</b>` : "Nothing to pay out yet."}</div>
-    <button class="ghost wide sm" id="feesBtn" style="margin-top:10px" ${has ? "" : "disabled"}>Pay out fees</button>
-    <div class="err" id="feesErr"></div>
-  </div>`;
-}
-
-function wire() {
-  const c = S.info, col = () => new ethers.Contract(S.addr, COLLECTION_ABI, signer);
-  // mint
-  if ($("mintBtn")) {
-    const upd = () => {
-      const max = mintLeft(); let q = Math.floor(Number($("qty").value) || 0);
-      if (q > max) q = max; if (q < 1) q = max ? 1 : 0; $("qty").value = q;
-      $("mintBtn").textContent = q ? `Mint ${plural(q, "NFT")} · ${fmtEth(c.mintPrice * BigInt(q))}` : "Nothing left to mint";
-      $("mintBtn").disabled = !q;
-      $("mintNote").textContent = q && c.minted + BigInt(q) >= c.publicCap ? "This is the last mint: it also opens the Uniswap pool, so it costs more gas." : "";
-    };
-    $("qMinus").onclick = () => { $("qty").value = Number($("qty").value) - 1; upd(); };
-    $("qPlus").onclick = () => { $("qty").value = Number($("qty").value) + 1; upd(); };
-    $("qty").oninput = upd; upd();
-    $("mintBtn").onclick = async () => {
-      const q = Number($("qty").value); $("mintErr").textContent = "";
-      try { await need(); $("mintBtn").disabled = true; await send("Mint", () => call(col(), "mint", [q], { value: c.mintPrice * BigInt(q) })); await refresh(); }
-      catch (e) { $("mintErr").textContent = errMsg(e); $("mintBtn").disabled = false; }
-    };
-  }
-  if ($("finBtn")) $("finBtn").onclick = async () => {
-    try { await need(); $("finBtn").disabled = true; await send("Open trading", () => call(col(), "finalize")); await refresh(); }
-    catch (e) { $("finErr").textContent = errMsg(e); $("finBtn").disabled = false; }
-  };
-  // buy NFTs
-  if ($("bBtn")) {
-    const upd = () => {
-      const max = buyMax(); let n = Math.floor(Number($("bQty").value) || 0);
-      if (n > max) n = max; if (n < 1) n = 1; $("bQty").value = n;
-      if (n !== S.buyN || buyQuoteN !== n || buyQuoteEth === null) { S.buyN = n; clearTimeout(upd.t); upd.t = setTimeout(buyQuote, 200); }
-    };
-    $("bMinus").onclick = () => { $("bQty").value = Number($("bQty").value) - 1; upd(); };
-    $("bPlus").onclick = () => { $("bQty").value = Number($("bQty").value) + 1; upd(); };
-    $("bQty").oninput = upd;
-    buyQuoteN = 0; buyQuote();
-    $("bBtn").onclick = buyNfts;
-  }
-  // trade
-  if ($("tradeBtn")) {
-    $("sBuy").onclick = () => { S.side = "buy"; render(); };
-    $("sSell").onclick = () => { S.side = "sell"; render(); };
-    if ($("amtMax")) $("amtMax").onclick = () => { $("amt").value = ethers.formatEther(S.bal.coin); quote(); };
-    let qt; $("amt").oninput = () => { clearTimeout(qt); qt = setTimeout(quote, 250); };
-    $("tradeBtn").onclick = trade;
-  }
-  // convert
-  if ($("nfts")) $("nfts").onclick = (e) => {
-    const t = e.target.closest(".nft"); if (!t) return;
-    const id = Number(t.dataset.id);
-    if (S.sel.has(id)) S.sel.delete(id); else if (S.sel.size < 50) S.sel.add(id); else toast("Up to 50 NFTs at a time.");
-    render();
-  };
-  if ($("selAll")) $("selAll").onclick = () => { if (S.sel.size === Math.min(S.my.length, 50)) S.sel.clear(); else S.sel = new Set(S.my.slice(0, 50)); render(); };
-  if ($("toCoinsBtn")) $("toCoinsBtn").onclick = async () => {
-    try { await need(); $("toCoinsBtn").disabled = true; const ids = [...S.sel]; await send("NFT → coins", () => call(col(), "toCoins", [ids])); S.sel.clear(); await refresh(); }
-    catch (e) { $("convErr").textContent = errMsg(e); $("toCoinsBtn").disabled = false; }
-  };
-  if ($("toNftsBtn")) {
-    const per = c.perNFT, maxBack = () => Math.min(50, per > 0n ? Number(S.bal.coin / per) : 0, Number(c.vaultSize));
-    const upd = () => {
-      let n = Math.floor(Number($("nBack").value) || 0); const m = maxBack();
-      if (n > m) n = m; if (n < 1) n = m ? 1 : 0; $("nBack").value = n;
-      if (n) $("toNftsBtn").textContent = `Turn ${fmtUnits(per * BigInt(n))} ${c.symbol} into ${plural(n, "NFT")}`;
-      $("toNftsBtn").disabled = !n;
-    };
-    $("nMinus").onclick = () => { $("nBack").value = Number($("nBack").value) - 1; upd(); };
-    $("nPlus").onclick = () => { $("nBack").value = Number($("nBack").value) + 1; upd(); };
-    $("nBack").oninput = upd; upd();
-    $("toNftsBtn").onclick = async () => {
-      const n = Number($("nBack").value);
-      try {
-        await need(); $("toNftsBtn").disabled = true;
-        const rc = await send("Coins → NFT", () => call(col(), "toNFTs", [n]));
-        const ev = rc.logs.map((l) => { try { return col().interface.parseLog(l); } catch { return null; } }).find((x) => x && x.name === "ToNFTs");
-        await refresh();
-        if (ev) $("gotNfts").innerHTML = `<div class="small ok" style="margin-top:10px">You got:</div><div class="got">${ev.args.ids.map((id) => `<img alt="#${id}" title="#${id}" src="${artUrl(c.seed, Number(id), c.symbol)}">`).join("")}</div>`;
-      } catch (e) { $("convErr").textContent = errMsg(e); $("toNftsBtn").disabled = false; }
-    };
-  }
-  if ($("feesBtn")) $("feesBtn").onclick = async () => {
-    try { const s = await need(); $("feesBtn").disabled = true; await send("Fees paid out", () => call(new ethers.Contract(CFG.factory, FACTORY_ABI, s), "collectFees", [S.addr])); await refresh(); }
-    catch (e) { $("feesErr").textContent = errMsg(e); $("feesBtn").disabled = false; }
-  };
-}
-
-function amountIn() {
-  try { const v = ethers.parseEther(($("amt").value || "").trim() || "0"); return v > 0n ? v : null; } catch { return null; }
-}
-async function getQuote(zeroForOne, amt) {
-  const q = new ethers.Contract(CFG.v4.quoter, QUOTER_ABI, rp);
-  const [out] = await q.quoteExactInputSingle.staticCall([keyOf(S.info.coin), zeroForOne, amt, "0x"]);
-  return out;
-}
-async function quote() {
-  const c = S.info, amt = amountIn(), el = $("quote"); if (!el) return;
-  $("tradeErr").textContent = "";
-  if (!amt) { el.textContent = ""; return; }
-  el.textContent = "Getting a quote…";
-  try {
-    const out = await getQuote(S.side === "buy", amt);
-    if (amountIn() !== amt) return;
-    el.innerHTML = S.side === "buy"
-      ? `You get about <b class="mono">${fmtUnits(out)} ${esc(c.symbol)}</b>${out >= c.perNFT ? ` · enough for ${plural(Number(out / c.perNFT), "NFT")}` : ""}`
-      : `You get about <b class="mono">${fmtEth(out, 8)}</b>`;
-  } catch (e) { el.textContent = "Couldn't get a quote: " + errMsg(e); }
-}
-async function trade() {
-  const c = S.info, amt = amountIn(), btn = $("tradeBtn"), buy = S.side === "buy";
-  $("tradeErr").textContent = "";
-  if (!amt) { $("tradeErr").textContent = "Enter an amount."; return; }
-  try {
-    const s = await need();
-    btn.disabled = true;
-    if (buy ? amt > S.bal.eth : amt > S.bal.coin) throw new Error(buy ? `Not enough ${NET}: you have ${fmtEth(S.bal.eth)}. ${GET_ETH}` : `Not enough ${c.symbol}.`);
-    const out = await getQuote(buy, amt);
-    const minOut = (out * 97n) / 100n;
-    if (!buy) {
-      const coin = new ethers.Contract(c.coin, COIN_ABI, s);
-      if ((await coin.allowance(account, CFG.v4.permit2)) < amt) await send("Approve", () => call(coin, "approve", [CFG.v4.permit2, ethers.MaxUint256]));
-      const p2 = new ethers.Contract(CFG.v4.permit2, PERMIT2_ABI, s);
-      const [allowed, expiration] = await p2.allowance(account, c.coin, CFG.v4.universalRouter);
-      if (allowed < amt || Number(expiration) < now() + 600) await send("Allow trading", () => call(p2, "approve", [c.coin, CFG.v4.universalRouter, (1n << 160n) - 1n, now() + 30 * 86400]));
+  // Step 1: X handle
+  $("f1").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = $("handle").value.trim().replace(/^@/, "").replace(/^https?:\/\/(www\.)?(x|twitter)\.com\//i, "").split(/[/?#]/)[0];
+    if (!/^[A-Za-z0-9_]{1,15}$/.test(v)) {
+      $("e1").textContent = "Enter a valid X handle (letters, numbers, _ — up to 15).";
+      return;
     }
-    const params = coder.encode([`tuple(${KEY_T},bool,uint128,uint128,bytes)`], [[keyOf(c.coin), buy, amt, minOut, "0x"]]);
-    const inCur = buy ? ethers.ZeroAddress : c.coin, outCur = buy ? c.coin : ethers.ZeroAddress;
-    const input = coder.encode(["bytes", "bytes[]"], ["0x060c0f", [params, coder.encode(["address", "uint256"], [inCur, amt]), coder.encode(["address", "uint256"], [outCur, minOut])]]);
-    const router = new ethers.Contract(CFG.v4.universalRouter, ROUTER_ABI, s);
-    await send(buy ? "Buy" : "Sell", () => call(router, "execute", ["0x10", [input], now() + 900], { value: buy ? amt : 0n }));
-    $("amt").value = "";
-    await refresh();
-  } catch (e) { $("tradeErr").textContent = errMsg(e); }
-  finally { if ($("tradeBtn")) $("tradeBtn").disabled = false; }
-}
+    $("e1").textContent = "";
+    state.handle = v;
+    done(1, "@" + v);
+    open(2);
+  });
 
-route();
+  // Step 2: tasks (marked done once opened; X has no public way to check them from here)
+  const check = '<svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="#0a0a0a" stroke-width="2.2"/></svg>';
+  $("tasks").innerHTML = TASKS.map((t) => `
+    <li class="task" data-id="${t.id}">
+      <div class="tick">${check}</div>
+      <div class="tinfo"><b>${t.title}</b><small>${t.sub}</small></div>
+      <a class="go" href="${t.url}" target="_blank" rel="noopener">Open X</a>
+    </li>`).join("");
+  $("tasks").addEventListener("click", (e) => {
+    const a = e.target.closest(".go");
+    if (!a) return;
+    const li = a.closest(".task");
+    li.classList.add("done");
+    state.tasks.add(li.dataset.id);
+    const n = state.tasks.size;
+    $("m2").textContent = `${n} of ${TASKS.length} done`;
+    $("c2").disabled = n < TASKS.length;
+  });
+  $("c2").addEventListener("click", () => { done(2, `${TASKS.length} of ${TASKS.length} done`); open(3); });
+
+  // Step 3: Solana address (base58, decodes to 32 bytes)
+  const B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
+  function b58len(s) {
+    const bytes = [0];
+    for (const c of s) {
+      let carry = B58.indexOf(c);
+      if (carry < 0) return -1;
+      for (let i = 0; i < bytes.length; i++) { carry += bytes[i] * 58; bytes[i] = carry & 255; carry >>= 8; }
+      while (carry) { bytes.push(carry & 255); carry >>= 8; }
+    }
+    let zeros = 0; while (s[zeros] === "1") zeros++;
+    while (bytes.length > 1 && bytes[bytes.length - 1] === 0) bytes.pop();
+    return zeros + (bytes.length === 1 && bytes[0] === 0 ? 0 : bytes.length);
+  }
+  $("f3").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = $("sol").value.trim();
+    if (v.length < 32 || v.length > 44 || b58len(v) !== 32) {
+      $("e3").textContent = "That doesn't look like a Solana address. Check it and try again.";
+      return;
+    }
+    $("e3").textContent = "";
+    state.sol = v;
+    done(3, v.slice(0, 4) + "…" + v.slice(-4));
+    steps.forEach((s) => s.classList.remove("open"));
+    $("sH").textContent = "@" + state.handle;
+    $("sS").textContent = state.sol;
+    $("finish").classList.add("on");
+    $("finish").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  // Click a finished step's header to go back to it
+  steps.forEach((s) => s.querySelector(".shead").addEventListener("click", () => {
+    const n = +s.dataset.step;
+    if (s.classList.contains("done") && !$("finish").classList.contains("on")) open(n);
+  }));
 })();
 </script>
 </body>

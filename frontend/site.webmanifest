@@ -1,11 +1,11 @@
 {
-  "name": "null_ \u2014 NFTs with their own coin",
-  "short_name": "null_",
+  "name": "Null Family",
+  "short_name": "Null Family",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#08090b",
-  "theme_color": "#08090b",
+  "background_color": "#050505",
+  "theme_color": "#050505",
   "icons": [
     {
       "src": "/icons/icon-192.png",
